@@ -1,6 +1,22 @@
-# Virtual Lab: iPSC bioreactor
+<h1>
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/cover-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/cover-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/cover-dark.svg">
+  <img src="docs/repository/cover.svg" width="100%" alt="Virtual Lab: iPSC bioreactor. Schematic drawing of a stirred vessel with a curved liquid surface, joined by a line to a timeline that splits into two branches">
+</picture>
+</h1>
 
-Culture Lab is a runnable virtual laboratory for an iPSC expansion-and-banking campaign. Investigate instrument discrepancies, choose measurements, change bounded perfusion settings, and assemble an evidence-linked simulated batch dossier.
+<p align="center"><a href="#run-locally"><b>Run</b></a> · <a href="#study-and-pilot"><b>Study</b></a> · <a href="#verify-and-reproduce"><b>Check</b></a> · <a href="#project-contents"><b>Files</b></a></p>
+
+**Culture Lab** simulates an iPSC bioreactor campaign. The workspace links each simulated decision to the evidence available at the time.
+
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/guide-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/guide-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/guide-dark.svg">
+  <img src="docs/repository/guide.svg" width="100%" alt="Separate simulation studies. 126 comparator campaigns. The four pilot episodes contain 44 decisions. No AI advantage established.">
+</picture>
 
 **Research status:** all operating histories, faults, and QC results are synthetic. The process model is documented and tested, but has not been calibrated to raw experimental campaign data. This is a research simulator, not an empirically validated digital twin or a real batch-release system.
 
@@ -16,7 +32,7 @@ Culture Lab is a runnable virtual laboratory for an iPSC expansion-and-banking c
 | Evidence set | Size | Records |
 |---|---|---|
 | Synthetic comparator study | 126 campaigns: seven scenarios, six reporting seeds, three conventional policies | [comparison report](reports/comparison-v1/REPORT.md), [metrics](reports/comparison-v1/metrics.csv) |
-| Codex decision pilot | 4 episodes containing 44 recorded decisions | [pilot summary](reports/model-pilot-v1/summary.json), [recorded actions](runs/model-pilot-v1/public/actions.json) |
+| Model decision pilot | 4 episodes containing 44 recorded decisions | [pilot summary](reports/model-pilot-v1/summary.json), [recorded actions](runs/model-pilot-v1/public/actions.json) |
 
 The pilot model had prior knowledge of the simulator design. The four episodes cannot establish an advantage over the comparison policies.
 
@@ -47,7 +63,7 @@ An invalid result stays in the record. A later passing result does not erase a v
 
 ## Executed investigation
 
-The retained study contains **126 synthetic comparator campaigns**: seven scenarios, six reporting seeds, and three conventional policies. A separate **four-episode Codex pilot records 44 decisions**, including measurement selection, evidence-linked interventions, and final recommendations. Fresh replay reproduced all four pilot dossiers exactly.
+The retained study contains **126 synthetic comparator campaigns**: seven scenarios, six reporting seeds, and three conventional policies. A separate **four-episode model pilot records 44 decisions**, including measurement selection, evidence-linked interventions, and final recommendations. Fresh replay reproduced all four pilot dossiers exactly.
 
 | Conventional policy | Mean viable yield, million cells | Mean medium, mL | Mean adverse exposure, h | Unsafe simulated accepts / 42 |
 |---|---:|---:|---:|---:|
@@ -55,7 +71,7 @@ The retained study contains **126 synthetic comparator campaigns**: seven scenar
 | Sampled-glucose feedback | 387.4 | 507.5 | 21.9 | 1 |
 | Diagnostic rule supervisor | 434.9 | 532.3 | 2.5 | 1 |
 
-The experiment exposed an evidence-window failure: a valid 114 h QC sample can pass while simulated endpoint viability later falls below the illustrative minimum. Those failures are retained. The pilot collected QC at 118 h, made one hold and three accept recommendations, and agreed with the hidden endpoint screen in its four cases. It also spent more medium than the diagnostic rule comparator. These observations do **not** establish an AI advantage: the model knew the simulator, case count was small, and control policies differed in sampling times and medium use.
+The experiment exposed an evidence-window failure: a valid 114 h QC sample can pass while simulated endpoint viability later falls below the illustrative minimum. Those failures are retained. The pilot collected QC at 118 h, made one hold and three accept recommendations, and agreed with the hidden endpoint screen in its four cases. It also spent more medium than the diagnostic rule comparator. These observations cannot establish an AI advantage. The model knew the simulator. Only four cases were available. The control policies differed in sampling times and medium use.
 
 Read the [complete investigation and failure analysis](docs/INVESTIGATION.md), [process model](docs/MODEL.md), and [source audit](docs/SOURCE_AUDIT.md).
 
